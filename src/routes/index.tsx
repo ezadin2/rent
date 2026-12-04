@@ -481,7 +481,7 @@ function Hero({ counts }: { counts: Record<Kind, number> }) {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(45%_70%_at_90%_12%,oklch(0.535_0.132_168/0.1),transparent_70%),radial-gradient(40%_65%_at_5%_90%,oklch(0.24_0.048_258/0.06),transparent_70%)]"
       />
 
-      <div className="container-page grid items-center gap-10 py-12 sm:py-16 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] xl:gap-12 lg:py-20">
+      <div className="container-page grid items-center gap-10 py-12 sm:py-16 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] xl:gap-12 lg:py-16">
         {/* Left: Editorial Proposition + Interactive Search Dock */}
         <div className="min-w-0">
           <p className="inline-flex items-center gap-2 border-l-2 border-warning/70 pl-3 font-mono text-xs font-semibold tracking-wider text-accent uppercase">
@@ -562,6 +562,7 @@ function Hero({ counts }: { counts: Record<Kind, number> }) {
                 showBedrooms
                   ? "sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.65fr)_auto]"
                   : "sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1.1fr)_minmax(0,0.85fr)_auto]",
+                "xl:grid-cols-3",
               )}
             >
               <label className="col-span-2 text-xs font-semibold text-muted-foreground sm:col-span-1">
