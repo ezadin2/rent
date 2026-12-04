@@ -188,7 +188,7 @@ export function DashShell({
                     className={cn(
                       "flex min-h-10.5 w-full items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-9 lg:py-2",
                       isActive
-                        ? "border-accent/20 bg-accent-soft font-semibold text-accent"
+                        ? "border-accent/15 bg-accent-soft font-semibold text-accent"
                         : "border-transparent font-medium text-foreground/75 hover:bg-muted hover:text-foreground",
                     )}
                   >
@@ -252,7 +252,7 @@ export function DashShell({
   );
 
   return (
-    <div className="flex min-h-dvh w-full min-w-0 bg-muted/35">
+    <div className="flex min-h-dvh w-full min-w-0 bg-background">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-border bg-card lg:block">
         {sidebar}
       </aside>
@@ -366,8 +366,8 @@ export function DashShell({
         </header>
 
         <main className="min-w-0 flex-1 overflow-x-clip p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto w-full min-w-0 max-w-7xl space-y-6">
-            <div className="grid min-w-0 items-end gap-4 border-b border-border/80 pb-5 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="mx-auto w-full min-w-0 max-w-7xl space-y-7">
+            <div className="grid min-w-0 items-end gap-4 border-b border-border/80 pb-6 sm:grid-cols-[minmax(0,1fr)_auto]">
               <div className="min-w-0">
                 <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{title}</h1>
                 {subtitle && <p className="mt-1.5 text-sm text-muted-foreground">{subtitle}</p>}

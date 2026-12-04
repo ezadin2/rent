@@ -16,7 +16,7 @@ export function ListingCard({ l, layout = "grid" }: { l: Listing; layout?: "grid
   return (
     <article
       className={cn(
-        "group bento-card flex min-w-0 flex-col overflow-hidden hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-lift",
+        "group bento-card flex min-w-0 flex-col overflow-hidden rounded-2xl hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-lift",
         layout === "list" && "sm:grid sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]",
       )}
     >

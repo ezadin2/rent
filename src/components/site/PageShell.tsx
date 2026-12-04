@@ -4,7 +4,7 @@ import { SiteFooter } from "./SiteFooter";
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh min-w-0 flex-col bg-background text-foreground">
+    <div className="flex min-h-dvh min-w-0 flex-col bg-background text-foreground selection:bg-accent/20">
       <SiteHeader />
       <main className="min-w-0 flex-1 break-words">{children}</main>
       <SiteFooter />
@@ -17,7 +17,7 @@ export function PageHeading({ eyebrow, title, intro }: { eyebrow?: string; title
     <div className="relative isolate overflow-hidden border-b border-border/80 bg-card">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(48%_100%_at_92%_0%,oklch(0.535_0.132_168/0.08),transparent_68%),radial-gradient(36%_90%_at_8%_100%,oklch(0.24_0.048_258/0.05),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(110deg,oklch(0.95_0.025_157/0.42),transparent_52%)]"
       />
       <div className="container-page py-11 sm:py-14">
         {eyebrow && (
