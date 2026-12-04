@@ -1,0 +1,6 @@
+{
+  "name": "FaydaRent",
+  "description": "Trust-first rental marketplace for homes, vehicles, and equipment in Ethiopia with identity-verified owners and digital agreements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
