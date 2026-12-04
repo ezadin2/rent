@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, footerVariant = "default" }: { children: ReactNode; footerVariant?: "default" | "home" }) {
   return (
     <div className="flex min-h-dvh min-w-0 flex-col bg-background text-foreground selection:bg-accent/20">
-      <SiteHeader />
+      <SiteHeader compactAtTablet={footerVariant === "home"} />
       <main className="min-w-0 flex-1 break-words">{children}</main>
-      <SiteFooter />
+      <SiteFooter variant={footerVariant} />
     </div>
   );
 }

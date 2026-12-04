@@ -52,7 +52,7 @@ export function LanguageSwitchButton({ compact = false }: { compact?: boolean })
   );
 }
 
-export function Logo() {
+export function Logo({ inverse = false }: { inverse?: boolean }) {
   const { tr } = useI18n();
   return (
     <Link
@@ -61,17 +61,17 @@ export function Logo() {
       aria-label={tr("FaydaRent home", "ፋይዳሬንት መነሻ")}
       title={tr("Go to homepage", "ወደ መነሻ ገጽ ይሂዱ")}
     >
-      <span className="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm ring-1 ring-inset ring-white/10">
-        <ShieldCheck className="h-[18px] w-[18px] text-accent" strokeWidth={1.85} />
+      <span className={cn("grid h-8.5 w-8.5 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm ring-1 ring-inset ring-white/10", inverse && "bg-primary-foreground text-primary")}>
+        <ShieldCheck className={cn("h-[18px] w-[18px]", inverse ? "text-primary" : "text-accent")} strokeWidth={1.85} />
       </span>
-      <span className="font-display text-lg font-bold tracking-tight text-foreground whitespace-nowrap">
-        Fayda<span className="text-accent">Rent</span>
+      <span className={cn("font-display text-lg font-bold tracking-tight whitespace-nowrap", inverse ? "text-primary-foreground" : "text-foreground")}>
+        Fayda<span className={inverse ? "text-warning" : "text-accent"}>Rent</span>
       </span>
     </Link>
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ compactAtTablet = false }: { compactAtTablet?: boolean }) {
   const [open, setOpen] = useState(false);
   const { session, name, role, signOut } = useAuth();
   const { lang, tr } = useI18n();
@@ -82,7 +82,7 @@ export function SiteHeader() {
       <div className="container-page flex h-16 items-center justify-between gap-4 lg:gap-8">
         <Logo />
 
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Main">
+        <nav className={cn("hidden items-center gap-1 xl:gap-1.5", compactAtTablet ? "xl:flex" : "lg:flex")} aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -96,7 +96,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex shrink-0 items-center gap-2.5">
+        <div className={cn("hidden shrink-0 items-center gap-2.5", compactAtTablet ? "xl:flex" : "lg:flex")}>
           <LanguageSwitchButton />
           {session ? (
             <>
@@ -145,7 +145,7 @@ export function SiteHeader() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className={cn("flex items-center gap-2", compactAtTablet ? "xl:hidden" : "lg:hidden")}>
           <LanguageSwitchButton compact />
           <button
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground hover:bg-secondary"
@@ -159,7 +159,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-card lg:hidden">
+        <div className={cn("max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-card", compactAtTablet ? "xl:hidden" : "lg:hidden")}>
           <nav className="container-page flex flex-col py-4" aria-label="Mobile">
             {NAV.map((n) => (
               <Link

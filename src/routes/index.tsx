@@ -128,17 +128,17 @@ function Index() {
   ];
 
   return (
-    <PageShell>
+    <PageShell footerVariant="home">
       <Hero counts={countsByKind} />
 
       {/* Featured & Filterable Rentals */}
-      <section className="container-page mt-16 sm:mt-20">
+      <section className="container-page mt-12 sm:mt-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
               {tr("Live marketplace", "ቀጥታ ገበያ")}
             </p>
-            <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-foreground sm:text-[1.85rem]">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               {tr("Featured rentals", "ተለይተው የቀረቡ ኪራዮች")}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -191,16 +191,16 @@ function Index() {
         {isPending ? (
           <ListingCardSkeletonGrid count={6} />
         ) : (
-          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((l) => (
-              <ListingCard key={l.id} l={l} />
+              <ListingCard key={l.id} l={l} variant="home" />
             ))}
           </div>
         )}
       </section>
 
       {/* Photo-Anchored Category Portals */}
-      <section className="container-page mt-20">
+      <section className="container-page mt-16 sm:mt-20">
         <SectionHead
           title={tr("Explore by category", "በምድብ ያስሱ")}
           sub={tr(
@@ -273,7 +273,7 @@ function Index() {
       <TrustAndProcessSection />
 
       {/* Neighborhoods & Recent Activity Split */}
-      <section className="container-page mt-20 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.35fr)] [&>*]:min-w-0">
+      <section className="container-page mt-16 sm:mt-20 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.35fr)] [&>*]:min-w-0">
         <div>
           <SectionHead
             title={tr("Popular neighborhoods", "ታዋቂ ሰፈሮች")}
@@ -377,7 +377,7 @@ function Index() {
       </section>
 
       {/* Compact FAQ */}
-      <section className="container-page mt-20 max-w-3xl">
+      <section className="container-page mt-16 sm:mt-20 max-w-3xl">
         <h2 className="text-2xl font-bold">{tr("Frequently asked questions", "በተደጋግሞ የሚጠየቁ ጥያቄዎች")}</h2>
         <Accordion type="single" collapsible className="bento-card mt-6 px-6 py-1">
           {[
@@ -437,7 +437,7 @@ function SectionHead({ title, sub, link }: { title: string; sub?: string; link?:
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
       <div className="min-w-0">
-        <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-[1.75rem]">{title}</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{title}</h2>
         {sub && <p className="mt-1.5 text-sm text-muted-foreground">{sub}</p>}
       </div>
       {link && (
@@ -481,23 +481,23 @@ function Hero({ counts }: { counts: Record<Kind, number> }) {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(45%_70%_at_90%_12%,oklch(0.535_0.132_168/0.1),transparent_70%),radial-gradient(40%_65%_at_5%_90%,oklch(0.24_0.048_258/0.06),transparent_70%)]"
       />
 
-      <div className="container-page grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:py-16">
+      <div className="container-page grid items-center gap-10 py-12 sm:py-16 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] xl:gap-12 lg:py-20">
         {/* Left: Editorial Proposition + Interactive Search Dock */}
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-accent uppercase">
+          <p className="inline-flex items-center gap-2 border-l-2 border-warning/70 pl-3 font-mono text-xs font-semibold tracking-wider text-accent uppercase">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{tr("Addis Ababa · Verified Rental Marketplace", "አዲስ አበባ · የተረጋገጠ የኪራይ ገበያ")}</span>
           </p>
 
-          <h1 className="mt-3.5 text-[clamp(2.1rem,4.1vw,3.5rem)] font-extrabold leading-[1.07] tracking-tight text-foreground">
-            {tr("Rent homes, vehicles & equipment with ", "ቤቶችን፣ ተሽከርካሪዎችን እና መሳሪያዎችን ")}
-            <span className="text-accent">{tr("verified owners.", "ከተረጋገጡ ባለቤቶች ይከራዩ።")}</span>
+          <h1 className="mt-5 max-w-[12ch] text-[clamp(2.7rem,5.6vw,5rem)] font-extrabold leading-[0.99] tracking-[-0.055em] text-foreground">
+            {tr("Find your next ", "የሚቀጥለውን ")}
+            <span className="text-accent">{tr("move.", "እርምጃ ያግኙ።")}</span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {tr(
-              "Compare apartments, cars, and machinery across Addis Ababa with Fayda identity checks, clear ETB deposits, and QR digital agreements.",
-              "በአዲስ አበባ ዙሪያ አፓርታማዎችን፣ መኪናዎችን እና ማሽነሪዎችን በፋይዳ ማንነት ማረጋገጫ፣ ግልጽ የብር ተቀማጭ ገንዘብ እና በQR ዲጂታል ውሎች ያወዳድሩ።",
+              "Find homes, vehicles, and equipment across Addis Ababa—with verified owners and clear rental terms from the start.",
+              "በአዲስ አበባ ዙሪያ ቤቶችን፣ መኪናዎችን እና መሳሪያዎችን ያግኙ፤ ባለቤቶቻቸው ተረጋግጠዋል፣ የኪራይ ውሎችም ከመጀመሪያው ግልጽ ናቸው።",
             )}
           </p>
 
@@ -523,7 +523,7 @@ function Hero({ counts }: { counts: Record<Kind, number> }) {
               });
             }}
             aria-label={tr("Find a rental", "ኪራይ ይፈልጉ")}
-            className="bento-card mt-7 p-4 shadow-lift sm:p-5"
+            className="bento-card mt-7 rounded-2xl border-border/80 p-4 shadow-card sm:p-5"
           >
             {/* Quick vertical tabs */}
             <div className="mb-3.5 flex flex-wrap items-center gap-1.5 border-b border-border/70 pb-3">
@@ -615,7 +615,7 @@ function Hero({ counts }: { counts: Record<Kind, number> }) {
 
               <Button type="submit" variant="accent" className="col-span-2 h-10 self-end rounded-xl px-5 sm:col-span-1">
                 <Search className="h-4 w-4" />
-                <span>{tr("Search", "ፈልግ")}</span>
+                <span>{tr("Find rentals", "ኪራዮችን ፈልግ")}</span>
               </Button>
             </div>
           </form>
@@ -637,7 +637,7 @@ function Hero({ counts }: { counts: Record<Kind, number> }) {
           <Link
             to="/rentals"
             search={{ kind: "property" }}
-            className="group relative col-span-1 row-span-2 min-h-[18rem] overflow-hidden rounded-3xl border border-border/80 bg-muted shadow-lift sm:min-h-[24rem]"
+            className="group relative col-span-1 row-span-2 min-h-[19rem] overflow-hidden rounded-3xl border border-border/80 bg-muted shadow-lift sm:min-h-[28rem]"
           >
             <img
               src={heroImg}
@@ -749,7 +749,7 @@ function TrustAndProcessSection() {
   ];
 
   return (
-    <section className="container-page mt-20">
+    <section className="container-page mt-16 sm:mt-20">
       <div className="relative isolate grid min-w-0 gap-10 overflow-hidden rounded-3xl border border-border/80 bg-card p-6 shadow-card sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:p-12 [&>*]:min-w-0">
         <div
           aria-hidden="true"

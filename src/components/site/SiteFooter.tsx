@@ -1,15 +1,17 @@
 import { Link } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Logo } from "./SiteHeader";
 
-export function SiteFooter() {
+export function SiteFooter({ variant = "default" }: { variant?: "default" | "home" }) {
   const { tr } = useI18n();
+  const home = variant === "home";
   return (
-    <footer className="mt-24 border-t border-border/80 bg-card/90">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-[minmax(0,1.4fr)_1fr_1fr_1fr]">
+    <footer className={cn("mt-20", home ? "border-t-2 border-warning/60 bg-primary text-primary-foreground" : "border-t border-border/80 bg-card/90")}>
+      <div className="container-page grid gap-10 py-12 sm:py-14 md:grid-cols-[minmax(0,1.4fr)_1fr_1fr_1fr]">
         <div className="space-y-3.5">
-          <Logo />
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+          <Logo inverse={home} />
+          <p className={cn("max-w-xs text-sm leading-relaxed", home ? "text-primary-foreground/75" : "text-muted-foreground")}>
             {tr(
               "A trust-first rental marketplace for Ethiopia. Independent platform; not affiliated with or endorsed by the National ID Program.",
               "ለኢትዮጵያ እምነትን ያስቀደመ የኪራይ ገበያ። ገለልተኛ መድረክ ሲሆን ከብሔራዊ መታወቂያ ፕሮግራም ጋር የተቆራኘ አይደለም።",
@@ -17,6 +19,7 @@ export function SiteFooter() {
           </p>
         </div>
         <FooterCol
+          inverse={home}
           title={tr("Explore", "ያስሱ")}
           links={[
             ["/rentals", tr("Find rentals", "ኪራዮችን ፈልግ")],
@@ -25,6 +28,7 @@ export function SiteFooter() {
           ]}
         />
         <FooterCol
+          inverse={home}
           title={tr("Trust", "እምነት እና ደህንነት")}
           links={[
             ["/safety", tr("Safety & verification", "ደህንነት እና ማረጋገጫ")],
@@ -33,6 +37,7 @@ export function SiteFooter() {
           ]}
         />
         <FooterCol
+          inverse={home}
           title={tr("Company", "ድርጅት")}
           links={[
             ["/legal", tr("Privacy & terms", "ግላዊነት እና ደንቦች")],
@@ -40,8 +45,8 @@ export function SiteFooter() {
           ]}
         />
       </div>
-      <div className="border-t border-border/80 bg-muted/45">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className={cn("border-t", home ? "border-primary-foreground/15 bg-primary/95" : "border-border/80 bg-muted/45")}>
+        <div className={cn("container-page flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between", home ? "text-primary-foreground/65" : "text-muted-foreground")}>
           <span>{tr("© 2026 FaydaRent · Addis Ababa, Ethiopia", "© 2026 ፋይዳሬንት · አዲስ አበባ፣ ኢትዮጵያ")}</span>
           <span>
             {tr(
@@ -55,16 +60,16 @@ export function SiteFooter() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
+function FooterCol({ title, links, inverse = false }: { title: string; links: [string, string][]; inverse?: boolean }) {
   return (
     <div>
-      <h4 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">{title}</h4>
+      <h4 className={cn("font-mono text-xs font-semibold tracking-wider uppercase", inverse ? "text-warning" : "text-foreground")}>{title}</h4>
       <ul className="mt-4 space-y-2.5">
         {links.map(([to, label]) => (
           <li key={label}>
             <Link
               to={to}
-              className="text-sm text-muted-foreground transition-colors duration-150 hover:text-accent hover:underline underline-offset-4"
+              className={cn("text-sm transition-colors duration-150 hover:underline underline-offset-4", inverse ? "text-primary-foreground/75 hover:text-primary-foreground" : "text-muted-foreground hover:text-accent")}
             >
               {label}
             </Link>

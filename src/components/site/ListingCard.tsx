@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { IdentityVerifiedBadge } from "./IdentityVerifiedBadge";
 
-export function ListingCard({ l, layout = "grid" }: { l: Listing; layout?: "grid" | "list" }) {
+export function ListingCard({ l, layout = "grid", variant = "default" }: { l: Listing; layout?: "grid" | "list"; variant?: "default" | "home" }) {
   const fav = useFavorites();
   const { tr, categoryLabelLoc } = useI18n();
   const saved = fav.has(l.id);
@@ -17,10 +17,11 @@ export function ListingCard({ l, layout = "grid" }: { l: Listing; layout?: "grid
     <article
       className={cn(
         "group bento-card flex min-w-0 flex-col overflow-hidden rounded-2xl hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-lift",
+        variant === "home" && "rounded-3xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lift",
         layout === "list" && "sm:grid sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]",
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+      <div className={cn("relative overflow-hidden bg-muted", variant === "home" ? "aspect-[1.42]" : "aspect-[4/3]")}>
         <img
           src={img}
           referrerPolicy="no-referrer"
@@ -60,7 +61,7 @@ export function ListingCard({ l, layout = "grid" }: { l: Listing; layout?: "grid
           )}
         </div>
 
-        <h3 className="line-clamp-1 font-display text-base font-semibold tracking-tight text-foreground group-hover:text-accent transition-colors duration-150">
+        <h3 className={cn("line-clamp-1 font-display font-semibold tracking-tight text-foreground transition-colors duration-150 group-hover:text-accent", variant === "home" ? "text-lg" : "text-base")}>
           <Link to="/rentals/$id" params={{ id: l.id }} className="focus-visible:outline-none focus-visible:underline">
             {l.title}
           </Link>
@@ -135,7 +136,7 @@ export function ListingCard({ l, layout = "grid" }: { l: Listing; layout?: "grid
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-3.5">
-          <p className="font-display text-base font-bold text-foreground tabular-price">
+          <p className={cn("font-display font-bold text-foreground tabular-price", variant === "home" ? "text-lg" : "text-base")}>
             {formatETB(l.price)}
             <span className="text-xs font-normal text-muted-foreground">
               {" "}
